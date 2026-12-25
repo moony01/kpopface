@@ -32,6 +32,10 @@
     border-radius: .25em;
     outline: none;
 }
+.language select:focus-visible {
+    outline: 3px solid #283618;
+    outline-offset: 2px;
+}
 /* language: end */
 
 /* 성별을 선택하세요: start */
