@@ -1,0 +1,27 @@
+<style>
+  moony-studio-header {
+    display: block;
+  }
+
+  moony-studio-header > .moony-studio-header-fallback {
+    display: grid;
+    place-items: center;
+    min-height: 68px;
+    background: #fff;
+    color: #171b22;
+    font: 700 1rem/1.5 system-ui, sans-serif;
+    text-decoration: none;
+  }
+
+  moony-studio-header > .moony-studio-header-fallback:focus-visible {
+    outline: 2px solid #087b71;
+    outline-offset: -3px;
+  }
+
+  @media (max-width: 768px) {
+    moony-studio-header > .moony-studio-header-fallback {
+      min-height: 64px;
+    }
+  }
+</style>
+<script defer src="/static/js/moony-studio-header.js"></script>

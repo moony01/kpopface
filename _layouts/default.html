@@ -61,6 +61,7 @@
 
     <link rel="manifest" href="manifest.json" />
     {% endif %}
+    {% include studio-header-head.html %}
 
     <link
       rel="stylesheet"
@@ -425,6 +426,7 @@
     </title>
   </head>
   <body>
+    {% include studio-header.html %}
     <div class="site-pusher">
       {{ content }}
       <div class="modal-body app-download-wrap">
@@ -465,7 +467,6 @@
           >Privacy policy</a
         >
       </footer>
-      <div class="site-cache" id="site-cache"></div>
     </div>
   </body>
 </html>

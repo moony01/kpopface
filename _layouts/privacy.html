@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="static/css/common.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
     <link rel="stylesheet" href="static/css/loading.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
     <link rel="stylesheet" href="static/css/main.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+    {% include studio-header-head.html %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -22,21 +23,11 @@
     <title>{% if page.title %}{{ page.title | escape }}{% else %}개인정보처리방침{% endif %}</title>
 </head>
 <body>
-    <div class="site-pusher">
-    <nav class="header">
-        <a href="#" class="header__icon" id="header__icon"></a>
-        <a class="header__logo" onclick="fnMovePage()">케이팝 얼굴상 테스트</a>
-        <nav class="menu">
-            <!-- <a onclick="fnMovePage('mbtichat')">MBTI AI 채팅</a> -->
-            <a onclick="fnMovePage('blog')">블로그</a>
-        </nav>
-    </nav>
+    {% include studio-header.html %}
     {{ content }}
     <footer class="footer">
         <span>© kpopface 2023. ALL Rights Reserved.</span>
         <a class="privacy" href="{{ site.url }}{{ site.baseurl }}/privacy.html">Privacy policy</a>
     </footer>
-    <div class="site-cache" id="site-cache"></div>
-    </div>
 </body>
 </html>
