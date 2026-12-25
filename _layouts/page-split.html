@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="static/css/main.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
     <link rel="stylesheet" href="static/css/page-split.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
     {% endif %}
+    {% include studio-header-head.html %}
 
     <link
       rel="stylesheet"
@@ -86,6 +87,7 @@
     </title>
   </head>
   <body>
+    {% include studio-header.html %}
     <div class="page-split-container">
       {{ content }}
     </div>

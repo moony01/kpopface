@@ -9,8 +9,8 @@ lang: zh
     {% include site-logo.html %}
     <h1>{{ page.app_name | escape }}</h1>
     <div class="language">
-        <span>language:</span>
-        <select name="lang" id="lang" onchange="fnChangeLang(this)">
+        <span id="language-label">language:</span>
+        <select name="lang" id="lang" aria-labelledby="language-label" onchange="fnChangeLang(this)">
             <option value="ko" id="ko">한국어</option>
             <option value="en" id="en">English</option>
             <option value="de" id="de">Deutsch</option>
