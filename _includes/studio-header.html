@@ -1,0 +1,4 @@
+<moony-studio-header>
+  {% assign header_lang = page.lang | default: 'ko' %}
+  <a class="moony-studio-header-fallback" href="https://moony01.com/"{% if header_lang == 'ko' %} aria-label="Moony01 홈"{% else %} lang="en" aria-label="Moony01 home"{% endif %}>Moony01</a>
+</moony-studio-header>
