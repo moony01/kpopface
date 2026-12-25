@@ -9,8 +9,8 @@ description: "사진을 업로드하면 AI가 SM, JYP, YG 스타일 중 나와 �
     {% include site-logo.html %}
     <h1>"나와 찰떡인 소속사는? K-POP 비주얼 매칭 테스트"</h1>
     <div class="language">
-        <span>language:</span>
-        <select name="lang" id="lang" onchange="fnChangeLang(this)">
+        <span id="language-label">language:</span>
+        <select name="lang" id="lang" aria-labelledby="language-label" onchange="fnChangeLang(this)">
             <option value="ko" id="ko" selected="selected">한국어</option>
             <option value="en" id="en">English</option>
             <option value="de" id="de">Deutsch</option>
