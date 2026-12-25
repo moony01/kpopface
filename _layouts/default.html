@@ -52,14 +52,18 @@
 
     <link rel="manifest" href="../manifestLang.json" />
     {% else %}
-    <link rel="stylesheet" href="static/css/common.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
-    <link rel="stylesheet" href="static/css/loading.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
-    <link rel="stylesheet" href="static/css/main.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
-    <link rel="stylesheet" href="static/css/modal.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
-    <link rel="stylesheet" href="static/css/comment-v3.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
-    <link rel="stylesheet" href="static/css/page-split.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
+    {% assign asset_prefix = '' %}
+    {% if page.url == '/404.html' %}
+      {% assign asset_prefix = '/' | relative_url %}
+    {% endif %}
+    <link rel="stylesheet" href="{{ asset_prefix }}static/css/common.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
+    <link rel="stylesheet" href="{{ asset_prefix }}static/css/loading.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
+    <link rel="stylesheet" href="{{ asset_prefix }}static/css/main.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
+    <link rel="stylesheet" href="{{ asset_prefix }}static/css/modal.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
+    <link rel="stylesheet" href="{{ asset_prefix }}static/css/comment-v3.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
+    <link rel="stylesheet" href="{{ asset_prefix }}static/css/page-split.css?v={{ site.time | date: '%Y%m%d%H%M%S' }}" />
 
-    <link rel="manifest" href="manifest.json" />
+    <link rel="manifest" href="{{ asset_prefix }}manifest.json" />
     {% endif %}
     {% include studio-header-head.html %}
 
