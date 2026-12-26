@@ -17,6 +17,10 @@ plugins:
   - jekyll-seo-tag
 
 exclude:
+  - scripts
+  - _ops
+  - _tests
+  - _local
   - GEMINI.md
   - SECURITY_AUDIT.md
   - CLAUDE.md

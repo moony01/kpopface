@@ -45,12 +45,17 @@ const MESSAGES = {
         password_empty: "비밀번호를 입력해주세요.",
         password_wrong: "비밀번호가 일치하지 않습니다.",
         delete_success: "댓글이 삭제되었습니다.",
+        deleted_comment: "삭제된 댓글입니다.",
         update_success: "댓글이 수정되었습니다.",
         post_success: "댓글이 등록되었습니다!",
         fail: "오류가 발생했습니다.",
         reply: "답글",
         reply_to: "{nickname}님에게 답글",
-        cancel_reply: "취소"
+        cancel_reply: "취소",
+        comment_options: "댓글 옵션 더보기",
+        previous_page: "이전 페이지",
+        next_page: "다음 페이지",
+        page_number: "{page}페이지"
     },
     en: {
         comment_empty: "Please enter content.",
@@ -62,12 +67,17 @@ const MESSAGES = {
         password_empty: "Please enter password.",
         password_wrong: "Incorrect password.",
         delete_success: "Comment deleted.",
+        deleted_comment: "This comment was deleted.",
         update_success: "Comment updated.",
         post_success: "Comment posted!",
         fail: "An error occurred.",
         reply: "Reply",
         reply_to: "Reply to {nickname}",
-        cancel_reply: "Cancel"
+        cancel_reply: "Cancel",
+        comment_options: "Comment options",
+        previous_page: "Previous page",
+        next_page: "Next page",
+        page_number: "Page {page}"
     },
     ja: {
         comment_empty: "内容を入力してください。",
@@ -79,12 +89,17 @@ const MESSAGES = {
         password_empty: "パスワードを入力してください。",
         password_wrong: "パスワードが一致しません。",
         delete_success: "コメントが削除されました。",
+        deleted_comment: "削除されたコメントです。",
         update_success: "コメントが修正されました。",
         post_success: "コメントが登録されました！",
         fail: "エラーが発生しました。",
         reply: "返信",
         reply_to: "{nickname}さんに返信",
-        cancel_reply: "キャンセル"
+        cancel_reply: "キャンセル",
+        comment_options: "コメントのオプション",
+        previous_page: "前のページ",
+        next_page: "次のページ",
+        page_number: "{page}ページ"
     },
     zh: {
         comment_empty: "请输入内容。",
@@ -96,12 +111,17 @@ const MESSAGES = {
         password_empty: "请输入密码。",
         password_wrong: "密码不正确。",
         delete_success: "评论已删除。",
+        deleted_comment: "该评论已删除。",
         update_success: "评论已修改。",
         post_success: "评论已发布！",
         fail: "发生错误。",
         reply: "回复",
         reply_to: "回复 {nickname}",
-        cancel_reply: "取消"
+        cancel_reply: "取消",
+        comment_options: "评论选项",
+        previous_page: "上一页",
+        next_page: "下一页",
+        page_number: "第 {page} 页"
     },
     es: {
         comment_empty: "Por favor ingresa contenido.",
@@ -113,12 +133,17 @@ const MESSAGES = {
         password_empty: "Ingresa la contraseña.",
         password_wrong: "Contraseña incorrecta.",
         delete_success: "Eliminado.",
+        deleted_comment: "Este comentario fue eliminado.",
         update_success: "Actualizado.",
         post_success: "¡Publicado!",
         fail: "Error.",
         reply: "Responder",
         reply_to: "Responder a {nickname}",
-        cancel_reply: "Cancelar"
+        cancel_reply: "Cancelar",
+        comment_options: "Opciones del comentario",
+        previous_page: "Página anterior",
+        next_page: "Página siguiente",
+        page_number: "Página {page}"
     },
     fr: {
         comment_empty: "Entrez du contenu.",
@@ -130,12 +155,17 @@ const MESSAGES = {
         password_empty: "Entrez le mot de passe.",
         password_wrong: "Mot de passe incorrect.",
         delete_success: "Supprimé.",
+        deleted_comment: "Ce commentaire a été supprimé.",
         update_success: "Mis à jour.",
         post_success: "Publié !",
         fail: "Erreur.",
         reply: "Répondre",
         reply_to: "Répondre à {nickname}",
-        cancel_reply: "Annuler"
+        cancel_reply: "Annuler",
+        comment_options: "Options du commentaire",
+        previous_page: "Page précédente",
+        next_page: "Page suivante",
+        page_number: "Page {page}"
     },
     de: {
         comment_empty: "Inhalt eingeben.",
@@ -147,12 +177,17 @@ const MESSAGES = {
         password_empty: "Passwort eingeben.",
         password_wrong: "Falsches Passwort.",
         delete_success: "Gelöscht.",
+        deleted_comment: "Dieser Kommentar wurde gelöscht.",
         update_success: "Aktualisiert.",
         post_success: "Veröffentlicht!",
         fail: "Fehler.",
         reply: "Antworten",
         reply_to: "Antwort an {nickname}",
-        cancel_reply: "Abbrechen"
+        cancel_reply: "Abbrechen",
+        comment_options: "Kommentaroptionen",
+        previous_page: "Vorherige Seite",
+        next_page: "Nächste Seite",
+        page_number: "Seite {page}"
     },
     id: {
         comment_empty: "Masukkan konten.",
@@ -164,12 +199,17 @@ const MESSAGES = {
         password_empty: "Masukkan kata sandi.",
         password_wrong: "Kata sandi salah.",
         delete_success: "Dihapus.",
+        deleted_comment: "Komentar ini telah dihapus.",
         update_success: "Diperbarui.",
         post_success: "Terposting!",
         fail: "Kesalahan.",
         reply: "Balas",
         reply_to: "Balas {nickname}",
-        cancel_reply: "Batal"
+        cancel_reply: "Batal",
+        comment_options: "Opsi komentar",
+        previous_page: "Halaman sebelumnya",
+        next_page: "Halaman berikutnya",
+        page_number: "Halaman {page}"
     },
     vi: {
         comment_empty: "Nhập nội dung.",
@@ -181,20 +221,25 @@ const MESSAGES = {
         password_empty: "Nhập mật khẩu.",
         password_wrong: "Sai mật khẩu.",
         delete_success: "Đã xóa.",
+        deleted_comment: "Bình luận này đã bị xóa.",
         update_success: "Đã cập nhật.",
         post_success: "Đã đăng!",
         fail: "Lỗi.",
         reply: "Trả lời",
         reply_to: "Trả lời {nickname}",
-        cancel_reply: "Hủy"
+        cancel_reply: "Hủy",
+        comment_options: "Tùy chọn bình luận",
+        previous_page: "Trang trước",
+        next_page: "Trang sau",
+        page_number: "Trang {page}"
     },
     // Fallback for others (simple English map)
-    pl: { comment_empty: "Wpisz treść.", nickname_empty: "Wpisz nick.", content_empty: "Wpisz komentarz.", comment_too_long: "Maks 500 znaków.", password_prompt: "Hasło:", edit_prompt: "Nowa treść:", password_empty: "Podaj hasło.", password_wrong: "Złe hasło.", delete_success: "Usunięto.", update_success: "Zaktualizowano.", post_success: "Opublikowano!", fail: "Błąd.", reply: "Odpowiedz", reply_to: "Odpowiedź do {nickname}", cancel_reply: "Anuluj" },
-    nl: { comment_empty: "Inhoud invullen.", nickname_empty: "Naam invullen.", content_empty: "Reactie invullen.", comment_too_long: "Max 500 tekens.", password_prompt: "Wachtwoord:", edit_prompt: "Nieuwe inhoud:", password_empty: "Wachtwoord invullen.", password_wrong: "Fout wachtwoord.", delete_success: "Verwijderd.", update_success: "Aangepast.", post_success: "Geplaatst!", fail: "Fout.", reply: "Reageren", reply_to: "Reageren op {nickname}", cancel_reply: "Annuleren" },
-    pt: { comment_empty: "Insira conteúdo.", nickname_empty: "Insira apelido.", content_empty: "Insira comentário.", comment_too_long: "Máx 500 caracteres.", password_prompt: "Senha:", edit_prompt: "Novo conteúdo:", password_empty: "Insira a senha.", password_wrong: "Senha incorreta.", delete_success: "Removido.", update_success: "Atualizado.", post_success: "Publicado!", fail: "Erro.", reply: "Responder", reply_to: "Responder a {nickname}", cancel_reply: "Cancelar" },
-    ru: { comment_empty: "Введите текст.", nickname_empty: "Введите ник.", content_empty: "Введите комментарий.", comment_too_long: "Макс 500.", password_prompt: "Пароль:", edit_prompt: "Новый текст:", password_empty: "Введите пароль.", password_wrong: "Неверный пароль.", delete_success: "Удалено.", update_success: "Обновлено.", post_success: "Опубликовано!", fail: "Ошибка.", reply: "Ответить", reply_to: "Ответ {nickname}", cancel_reply: "Отмена" },
-    tr: { comment_empty: "İçerik girin.", nickname_empty: "Takma ad girin.", content_empty: "Yorum girin.", comment_too_long: "Maks 500.", password_prompt: "Şifre:", edit_prompt: "Yeni içerik:", password_empty: "Şifre girin.", password_wrong: "Yanlış şifre.", delete_success: "Silindi.", update_success: "Güncellendi.", post_success: "Yayınlandı!", fail: "Hata.", reply: "Yanıtla", reply_to: "{nickname} kişisine yanıt", cancel_reply: "İptal" },
-    uk: { comment_empty: "Введіть текст.", nickname_empty: "Введіть нік.", content_empty: "Введіть коментар.", comment_too_long: "Макс 500.", password_prompt: "Пароль:", edit_prompt: "Новий текст:", password_empty: "Введіть пароль.", password_wrong: "Невірний пароль.", delete_success: "Видалено.", update_success: "Оновлено.", post_success: "Опубліковано!", fail: "Помилка.", reply: "Відповісти", reply_to: "Відповідь для {nickname}", cancel_reply: "Скасувати" }
+    pl: { comment_empty: "Wpisz treść.", nickname_empty: "Wpisz nick.", content_empty: "Wpisz komentarz.", comment_too_long: "Maks 500 znaków.", password_prompt: "Hasło:", edit_prompt: "Nowa treść:", password_empty: "Podaj hasło.", password_wrong: "Złe hasło.", delete_success: "Usunięto.", deleted_comment: "Ten komentarz został usunięty.", update_success: "Zaktualizowano.", post_success: "Opublikowano!", fail: "Błąd.", reply: "Odpowiedz", reply_to: "Odpowiedź do {nickname}", cancel_reply: "Anuluj", comment_options: "Opcje komentarza", previous_page: "Poprzednia strona", next_page: "Następna strona", page_number: "Strona {page}" },
+    nl: { comment_empty: "Inhoud invullen.", nickname_empty: "Naam invullen.", content_empty: "Reactie invullen.", comment_too_long: "Max 500 tekens.", password_prompt: "Wachtwoord:", edit_prompt: "Nieuwe inhoud:", password_empty: "Wachtwoord invullen.", password_wrong: "Fout wachtwoord.", delete_success: "Verwijderd.", deleted_comment: "Deze reactie is verwijderd.", update_success: "Aangepast.", post_success: "Geplaatst!", fail: "Fout.", reply: "Reageren", reply_to: "Reageren op {nickname}", cancel_reply: "Annuleren", comment_options: "Reactieopties", previous_page: "Vorige pagina", next_page: "Volgende pagina", page_number: "Pagina {page}" },
+    pt: { comment_empty: "Insira conteúdo.", nickname_empty: "Insira apelido.", content_empty: "Insira comentário.", comment_too_long: "Máx 500 caracteres.", password_prompt: "Senha:", edit_prompt: "Novo conteúdo:", password_empty: "Insira a senha.", password_wrong: "Senha incorreta.", delete_success: "Removido.", deleted_comment: "Este comentário foi removido.", update_success: "Atualizado.", post_success: "Publicado!", fail: "Erro.", reply: "Responder", reply_to: "Responder a {nickname}", cancel_reply: "Cancelar", comment_options: "Opções do comentário", previous_page: "Página anterior", next_page: "Página seguinte", page_number: "Página {page}" },
+    ru: { comment_empty: "Введите текст.", nickname_empty: "Введите ник.", content_empty: "Введите комментарий.", comment_too_long: "Макс 500.", password_prompt: "Пароль:", edit_prompt: "Новый текст:", password_empty: "Введите пароль.", password_wrong: "Неверный пароль.", delete_success: "Удалено.", deleted_comment: "Этот комментарий удалён.", update_success: "Обновлено.", post_success: "Опубликовано!", fail: "Ошибка.", reply: "Ответить", reply_to: "Ответ {nickname}", cancel_reply: "Отмена", comment_options: "Действия с комментарием", previous_page: "Предыдущая страница", next_page: "Следующая страница", page_number: "Страница {page}" },
+    tr: { comment_empty: "İçerik girin.", nickname_empty: "Takma ad girin.", content_empty: "Yorum girin.", comment_too_long: "Maks 500.", password_prompt: "Şifre:", edit_prompt: "Yeni içerik:", password_empty: "Şifre girin.", password_wrong: "Yanlış şifre.", delete_success: "Silindi.", deleted_comment: "Bu yorum silindi.", update_success: "Güncellendi.", post_success: "Yayınlandı!", fail: "Hata.", reply: "Yanıtla", reply_to: "{nickname} kişisine yanıt", cancel_reply: "İptal", comment_options: "Yorum seçenekleri", previous_page: "Önceki sayfa", next_page: "Sonraki sayfa", page_number: "Sayfa {page}" },
+    uk: { comment_empty: "Введіть текст.", nickname_empty: "Введіть нік.", content_empty: "Введіть коментар.", comment_too_long: "Макс 500.", password_prompt: "Пароль:", edit_prompt: "Новий текст:", password_empty: "Введіть пароль.", password_wrong: "Невірний пароль.", delete_success: "Видалено.", deleted_comment: "Цей коментар видалено.", update_success: "Оновлено.", post_success: "Опубліковано!", fail: "Помилка.", reply: "Відповісти", reply_to: "Відповідь для {nickname}", cancel_reply: "Скасувати", comment_options: "Дії з коментарем", previous_page: "Попередня сторінка", next_page: "Наступна сторінка", page_number: "Сторінка {page}" }
 };
 
 // 현재 언어 감지 및 메시지 반환 함수
@@ -215,6 +260,7 @@ function t(key, params = {}) {
 const ITEMS_PER_PAGE = 10;
 const COMMENT_AD_ANCHOR_ID = 1752;
 let currentPage = 1;
+let latestCommentsRequest = 0;
 
 function renderCommentAdSlot() {
     const placement = document.documentElement.lang === 'ko'
@@ -270,8 +316,8 @@ async function fetchComments(page = 1) {
     const listEl = document.getElementById('comment-list');
     if (!supabaseClient || !listEl) return;
 
+    const request = ++latestCommentsRequest;
     try {
-        currentPage = page;
         const from = (page - 1) * ITEMS_PER_PAGE;
         const to = from + ITEMS_PER_PAGE - 1;
 
@@ -280,15 +326,19 @@ async function fetchComments(page = 1) {
             .select('id, created_at, nickname, content, face_type, parent_id', { count: 'exact' })
             .is('parent_id', null)  // 원댓글만 페이징 대상
             .order('created_at', { ascending: false })
+            .order('id', { ascending: false })
             .range(from, to);
 
         if (error) throw error;
+        if (request !== latestCommentsRequest) return;
+        await renderComments(data, request);
+        if (request !== latestCommentsRequest) return;
 
+        currentPage = page;
         // 전체 댓글 수 업데이트
         const countEl = document.getElementById('comment-count');
         if (countEl) countEl.innerText = count || 0;
 
-        renderComments(data);
         renderPagination(count, page);
         
     } catch (err) {
@@ -302,68 +352,54 @@ async function fetchComments(page = 1) {
 function renderPagination(totalCount, page) {
     const paginationEl = document.getElementById('pagination-container');
     const numbersEl = document.getElementById('page-numbers');
-    const prevBtn = paginationEl.querySelector('.prev');
-    const nextBtn = paginationEl.querySelector('.next');
-
     if (!paginationEl || !numbersEl) return;
 
+    const prevBtn = paginationEl.querySelector('.prev');
+    const nextBtn = paginationEl.querySelector('.next');
     const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE);
-    
-    // 페이지가 없거나 1페이지뿐이면 처리
-    if (totalPages <= 1) {
-        if (totalCount === 0) {
-            paginationEl.style.display = 'none';
-        } else {
-            paginationEl.style.display = 'flex';
-            numbersEl.innerHTML = `<button class="page-btn active">1</button>`;
-            prevBtn.disabled = true;
-            nextBtn.disabled = true;
-        }
-        return;
-    }
-
-    paginationEl.style.display = 'flex';
-
-    // Prev/Next 버튼 상태
-    prevBtn.disabled = page === 1;
-    nextBtn.disabled = page === totalPages;
-    
-    // 이벤트 리스너 재할당
+    const focused = document.activeElement;
+    paginationEl.style.display = totalPages ? 'flex' : 'none';
+    prevBtn.setAttribute('aria-label', t('previous_page'));
+    nextBtn.setAttribute('aria-label', t('next_page'));
+    prevBtn.disabled = page <= 1;
+    nextBtn.disabled = page >= totalPages;
     prevBtn.onclick = () => fetchComments(page - 1);
     nextBtn.onclick = () => fetchComments(page + 1);
 
-    // 페이지 번호 생성 (최대 5개 표시 알고리즘)
-    let startPage = Math.max(1, page - 2);
-    let endPage = Math.min(totalPages, startPage + 4);
-    
-    // 끝쪽 페이지 보정
-    if (endPage - startPage < 4) {
-        startPage = Math.max(1, endPage - 4);
+    if (!totalPages) {
+        numbersEl.replaceChildren();
+        return;
     }
 
+    const restoreFocus = focused && (numbersEl.contains(focused)
+        || (focused === prevBtn && prevBtn.disabled) || (focused === nextBtn && nextBtn.disabled));
+    const pageButton = (number) => {
+        const isCurrent = number === page;
+        return `<button type="button" class="page-btn${isCurrent ? ' active' : ''}"
+            aria-label="${escapeHtml(t('page_number', { page: number }))}"${isCurrent ? ' aria-current="page"' : ''}
+            onclick="fetchComments(${number})">${number}</button>`;
+    };
+    const endPage = Math.min(totalPages, Math.max(1, page - 2) + 4);
+    const startPage = Math.max(1, endPage - 4);
     let html = '';
-    
-    // 첫 페이지로 가는 버튼
+
     if (startPage > 1) {
-        html += `<button class="page-btn" onclick="fetchComments(1)">1</button>`;
-        if (startPage > 2) html += `<span class="page-dots">...</span>`;
+        html += pageButton(1);
+        if (startPage > 2) html += '<span class="page-dots" aria-hidden="true">...</span>';
     }
-
-    for (let i = startPage; i <= endPage; i++) {
-        const isActive = i === page ? 'active' : '';
-        html += `<button class="page-btn ${isActive}" onclick="fetchComments(${i})">${i}</button>`;
+    for (let number = startPage; number <= endPage; number++) {
+        html += pageButton(number);
     }
-
-    // 마지막 페이지로 가는 버튼
     if (endPage < totalPages) {
-        if (endPage < totalPages - 1) html += `<span class="page-dots">...</span>`;
-        html += `<button class="page-btn" onclick="fetchComments(${totalPages})">${totalPages}</button>`;
+        if (endPage < totalPages - 1) html += '<span class="page-dots" aria-hidden="true">...</span>';
+        html += pageButton(totalPages);
     }
 
     numbersEl.innerHTML = html;
+    if (restoreFocus) numbersEl.querySelector('[aria-current="page"]')?.focus({ preventScroll: true });
 }
 
-async function renderComments(comments) {
+async function renderComments(comments, request) {
     const listEl = document.getElementById('comment-list');
 
     if (!comments || comments.length === 0) {
@@ -389,9 +425,12 @@ async function renderComments(comments) {
             .from('kft_comments')
             .select('id, created_at, nickname, content, face_type, parent_id')
             .in('parent_id', parentIds)
-            .order('created_at', { ascending: true });
+            .order('created_at', { ascending: true })
+            .order('id', { ascending: true });
         replies = replyData || [];
     }
+
+    if (request !== latestCommentsRequest) return;
 
     // 대댓글을 parent_id별로 그룹화
     const repliesByParent = {};
@@ -423,6 +462,14 @@ function renderSingleComment(comment, isReply = false) {
     const commentId = Number(comment.id);
     if (!Number.isSafeInteger(commentId) || commentId < 1) return '';
 
+    const itemClass = isReply ? 'comment-item comment-reply' : 'comment-item';
+
+    if (comment.nickname === '' && comment.content === '') {
+        return `<div class="${itemClass}" id="comment-${commentId}">
+            <div class="cmt-body"><div class="cmt-text">${escapeHtml(t('deleted_comment'))}</div></div>
+        </div>`;
+    }
+
     const dateObj = new Date(comment.created_at);
     const dateStr = `${dateObj.getFullYear()}.${String(dateObj.getMonth() + 1).padStart(2, '0')}.${String(dateObj.getDate()).padStart(2, '0')}`;
 
@@ -437,11 +484,9 @@ function renderSingleComment(comment, isReply = false) {
     }
 
     const replyBtn = !isReply ? `
-        <button class="btn-reply" onclick="startReply(${commentId}, ${escapeForOnclick(comment.nickname)})">
+        <button type="button" class="btn-reply" onclick="startReply(${commentId}, ${escapeForOnclick(comment.nickname)})">
             <i class="fa-solid fa-reply"></i> ${t('reply')}
         </button>` : '';
-
-    const itemClass = isReply ? 'comment-item comment-reply' : 'comment-item';
 
     return `
     <div class="${itemClass}" id="comment-${commentId}">
@@ -453,7 +498,8 @@ function renderSingleComment(comment, isReply = false) {
             <div class="cmt-right-group">
                 <span class="cmt-date">${dateStr}</span>
                 <div class="more-menu-container">
-                    <button class="btn-more" onclick="toggleMenu(${commentId}, event)" aria-label="댓글 옵션 더보기">
+                    <button type="button" class="btn-more" onclick="toggleMenu(${commentId}, event)"
+                        aria-label="${escapeHtml(t('comment_options'))}" aria-controls="menu-${commentId}" aria-expanded="false">
                         <i class="fa-solid fa-ellipsis-vertical"></i>
                     </button>
                     <div id="menu-${commentId}" class="more-dropdown">
@@ -498,7 +544,7 @@ function startReply(parentId, nickname) {
         const cancelButton = document.createElement('button');
         cancelButton.type = 'button';
         cancelButton.className = 'btn-cancel-reply';
-        cancelButton.addEventListener('click', cancelReply);
+        cancelButton.addEventListener('click', () => cancelReply(true));
 
         const icon = document.createElement('i');
         icon.className = 'fa-solid fa-xmark';
@@ -517,7 +563,8 @@ function startReply(parentId, nickname) {
 /**
  * 답글 취소
  */
-function cancelReply() {
+function cancelReply(restoreFocus = false) {
+    const parentId = replyingToId;
     replyingToId = null;
     replyingToNickname = null;
 
@@ -525,6 +572,10 @@ function cancelReply() {
     if (replyIndicator) {
         replyIndicator.innerHTML = '';
         replyIndicator.style.display = 'none';
+    }
+    if (restoreFocus && parentId !== null) {
+        const replyButton = document.getElementById(`comment-${parentId}`)?.querySelector('.btn-reply');
+        (replyButton || document.getElementById('cmt-content'))?.focus();
     }
 }
 
@@ -553,8 +604,7 @@ async function handleDelete(id) {
         } else {
             alert(t('password_wrong'));
         }
-    } catch (err) {
-        console.error('댓글 삭제 오류:', err);
+    } catch {
         alert(t('fail'));
     }
 }
@@ -592,8 +642,7 @@ async function handleEdit(id, oldContent) {
         } else {
             alert(t('password_wrong'));
         }
-    } catch (err) {
-        console.error('댓글 수정 오류:', err);
+    } catch {
         alert(t('fail'));
     }
 }
@@ -668,8 +717,7 @@ async function postComment() {
         alert(t('post_success'));
         fetchComments();
 
-    } catch (err) {
-        console.error('댓글 등록 실패:', err);
+    } catch {
         alert(t('fail'));
     }
 }
@@ -707,28 +755,38 @@ function escapeForOnclick(text) {
 /**
  * 더보기 메뉴 토글
  */
-function toggleMenu(id, event) {
-    event.stopPropagation(); // 버튼 클릭 시 이벤트 전파 방지
-    const menu = document.getElementById(`menu-${id}`);
-    
-    // 다른 열린 메뉴들 닫기
-    document.querySelectorAll('.more-dropdown').forEach(el => {
-        if (el.id !== `menu-${id}`) {
-            el.classList.remove('show');
-        }
-    });
+function closeCommentMenu(menu, restoreFocus = false) {
+    menu.classList.remove('show');
+    const button = menu.parentElement.querySelector('.btn-more');
+    button?.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) button?.focus();
+}
 
-    if (menu) {
-        menu.classList.toggle('show');
+function toggleMenu(id, event) {
+    event.stopPropagation();
+    const menu = document.getElementById(`menu-${id}`);
+    if (!menu) return;
+
+    const wasOpen = menu.classList.contains('show');
+    document.querySelectorAll('.more-dropdown.show').forEach(openMenu => closeCommentMenu(openMenu));
+    if (!wasOpen) {
+        menu.classList.add('show');
+        event.currentTarget.setAttribute('aria-expanded', 'true');
     }
 }
 
-// 외부 클릭 시 모든 메뉴 닫기
-document.addEventListener('click', (e) => {
-    if (!e.target.closest('.more-menu-container')) {
-        document.querySelectorAll('.more-dropdown').forEach(el => {
-            el.classList.remove('show');
-        });
+document.addEventListener('click', (event) => {
+    if (!event.target.closest('.more-menu-container')) {
+        document.querySelectorAll('.more-dropdown.show').forEach(menu => closeCommentMenu(menu));
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    const menu = document.querySelector('.more-dropdown.show');
+    if (menu) {
+        event.preventDefault();
+        closeCommentMenu(menu, true);
     }
 });
 
