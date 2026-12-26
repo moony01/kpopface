@@ -9,7 +9,7 @@ DECLARE
     row_type text;
     api_role text;
     api_function record;
-    public_columns constant text[] := ARRAY['id','created_at','nickname','content','face_type','parent_id'];
+    readable_columns constant text[] := ARRAY['id','created_at','updated_at','nickname','content','face_type','parent_id'];
     insert_columns constant text[] := ARRAY['nickname','password','content','face_type','parent_id'];
 BEGIN
     SELECT relowner INTO STRICT table_owner FROM pg_catalog.pg_class
@@ -23,6 +23,14 @@ BEGIN
         RAISE EXCEPTION '57: unexpected comment ID type or migration role';
     END IF;
     IF NOT EXISTS (
+        SELECT 1 FROM pg_catalog.pg_attribute
+        WHERE attrelid = 'public.kft_comments'::regclass AND attname = 'updated_at'
+            AND NOT attisdropped AND atttypid = 'timestamptz'::regtype
+            AND attnotnull AND atthasdef AND attgenerated = ''
+    ) THEN
+        RAISE EXCEPTION '57: expected updated_at timestamp with time zone, not null with default';
+    END IF;
+    IF NOT EXISTS (
         SELECT 1 FROM pg_catalog.pg_class
         WHERE oid = 'public.kft_comments'::regclass AND relrowsecurity AND NOT relforcerowsecurity
     ) THEN
@@ -32,14 +40,33 @@ BEGIN
     FOREACH api_role IN ARRAY ARRAY['anon', 'authenticated']
     LOOP
         IF pg_catalog.has_column_privilege(api_role, 'public.kft_comments', 'password', 'SELECT')
-            OR pg_catalog.has_any_column_privilege(api_role, 'public.kft_comments', 'UPDATE')
-            OR pg_catalog.has_table_privilege(api_role, 'public.kft_comments', 'DELETE')
-            OR EXISTS (SELECT 1 FROM unnest(public_columns) AS col(name)
+            OR EXISTS (SELECT 1 FROM unnest(readable_columns) AS col(name)
                        WHERE NOT pg_catalog.has_column_privilege(api_role, 'public.kft_comments', col.name, 'SELECT'))
             OR EXISTS (SELECT 1 FROM unnest(insert_columns) AS col(name)
                        WHERE NOT pg_catalog.has_column_privilege(api_role, 'public.kft_comments', col.name, 'INSERT'))
         THEN
             RAISE EXCEPTION '57: existing column permissions do not match the public comment contract';
+        END IF;
+
+        -- RLS defaults to deny. Stop on bypass or any applicable permissive
+        -- policy for a granted write, without guessing which rows it permits.
+        IF EXISTS (
+            SELECT 1 FROM pg_catalog.pg_roles AS r
+            WHERE r.rolname = api_role
+                AND (r.rolsuper OR r.rolbypassrls OR pg_catalog.pg_has_role(r.oid, table_owner, 'USAGE'))
+        ) OR EXISTS (
+            SELECT 1 FROM pg_catalog.pg_policy AS p
+            WHERE p.polrelid = 'public.kft_comments'::regclass AND p.polpermissive
+                AND (0 = ANY(p.polroles) OR EXISTS (
+                    SELECT 1 FROM unnest(p.polroles) AS target(role_oid)
+                    WHERE pg_catalog.pg_has_role(api_role, target.role_oid, 'USAGE')
+                ))
+                AND (
+                    (p.polcmd IN ('w', '*') AND pg_catalog.has_any_column_privilege(api_role, p.polrelid, 'UPDATE'))
+                    OR (p.polcmd IN ('d', '*') AND pg_catalog.has_table_privilege(api_role, p.polrelid, 'DELETE'))
+                )
+        ) THEN
+            RAISE EXCEPTION '57: direct comment changes must be blocked by RLS for %', api_role;
         END IF;
     END LOOP;
 
@@ -83,7 +110,7 @@ BEGIN
             END IF;
 
             UPDATE public.kft_comments AS c
-            SET content = new_content
+            SET content = new_content, updated_at = now()
             WHERE c.id = row_id AND c.deleted_at IS NULL AND c.password = password_input;
             RETURN FOUND;
         END;
