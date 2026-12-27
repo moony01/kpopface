@@ -22,25 +22,10 @@
         </div>
         <!-- Input Form Area -->
         <div class="comment-form-container">
-            <div class="input-row">
-                <select id="cmt-facetype" class="cmt-input cmt-select">
-                    <option value="unknown">Chọn kết quả (Tùy chọn)</option>
-                    <option value="SM">Phong cách SM</option>
-                    <option value="JYP">Phong cách JYP</option>
-                    <option value="YG">Phong cách YG</option>
-                    <option value="etc">Khác / Không rõ</option>
-                </select>
-                <input type="text" id="cmt-nickname" class="cmt-input" placeholder="Biệt danh (Bắt buộc)" maxlength="20">
-                <input type="password" id="cmt-password" class="cmt-input" placeholder="Mật khẩu (để sửa/xóa)" maxlength="20">
-            </div>
-            <!-- Reply Indicator -->
-            <div id="reply-indicator" class="reply-indicator" style="display: none;"></div>
-            <div class="textarea-wrapper">
-                <textarea id="cmt-content" class="cmt-textarea" placeholder="Để lại bình luận của bạn tại đây. (Tối đa 500 ký tự)" maxlength="500"></textarea>
-                <div class="submit-wrap">
-                    <button type="button" class="cmt-btn" onclick="postComment()">Gửi</button>
-                </div>
-            </div>
+            {% include comment-login.html
+                nickname="Biệt danh"
+                placeholder="Để lại bình luận của bạn tại đây. (Tối đa 500 ký tự)"
+                submit="Gửi" %}
         </div>
 
         <div class="section-divider"></div>

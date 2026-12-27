@@ -43,10 +43,12 @@ assert.match(resultSecurity, /\['sm', 'jyp', 'yg'\]|AGENCY_NAMES/);
 
 const comment = await required('static/js/comment.js', [
   /replyIndicator\.replaceChildren/,
-  /replace\(\/\[&<>"'\]\//,
-  /Number\.isSafeInteger\(commentId\)/
+  /escapeHtml\(comment\.nickname\)/,
+  /escapeHtml\(comment\.content\)/,
+  /!validId\(commentId\)/,
+  /auth\.comment\('kpopface'/
 ]);
-assert.doesNotMatch(comment, /replyIndicator\.innerHTML\s*=\s*`/);
+assert.doesNotMatch(comment, /escapeForOnclick|password_input|supabaseClient|replyIndicator\.innerHTML\s*=\s*`/);
 
 await required('static/js/page-router.js', [/parseStoredResult/, /allowedPages/]);
 await required('static/js/analyzing.js', [/PageRouter\.requireResult\(\)/, /PageRouter\.navigateTo\('result'\)/]);

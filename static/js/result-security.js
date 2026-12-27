@@ -85,7 +85,48 @@
     };
   }
 
+  // Restore a tab-local, language-scoped result on the test page.
+  // The authentication return hint never contains this data.
+  var pendingKey = 'kpopface_pending_result';
+  var maxAge = 60 * 60 * 1000;
+
+  function clearLocal() {
+    try { sessionStorage.removeItem(pendingKey); } catch { /* Optional storage. */ }
+  }
+
+  function localResult(data) {
+    if (!data || !Number.isSafeInteger(data.timestamp) || data.timestamp > Date.now()
+        || Date.now() - data.timestamp >= maxAge) return null;
+    var safe = normalizeResult(data);
+    if (safe) delete safe.image;
+    return safe;
+  }
+
+  function saveLocal(data) {
+    var safe = localResult(data);
+    if (!safe) return false;
+    safe.lang = document.documentElement.lang || 'ko';
+    try {
+      sessionStorage.setItem(pendingKey, JSON.stringify(safe));
+      return true;
+    } catch {
+      clearLocal();
+      return false;
+    }
+  }
+
+  function readLocal() {
+    try {
+      var data = JSON.parse(sessionStorage.getItem(pendingKey));
+      if (data && data.lang === (document.documentElement.lang || 'ko')) return localResult(data);
+    } catch { /* Private mode and invalid records must not break the free test. */ }
+    return null;
+  }
+
   global.KpopfaceResultSecurity = {
+    clearLocal: clearLocal,
+    saveLocal: saveLocal,
+    readLocal: readLocal,
     agencyNames: AGENCY_NAMES,
     normalizeAgency: normalizeAgency,
     normalizePercent: normalizePercent,

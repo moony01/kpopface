@@ -22,25 +22,10 @@
         </div>
         <!-- Input Form Area -->
         <div class="comment-form-container">
-            <div class="input-row">
-                <select id="cmt-facetype" class="cmt-input cmt-select">
-                    <option value="unknown">Виберіть результат (Необов'язково)</option>
-                    <option value="SM">Стиль SM</option>
-                    <option value="JYP">Стиль JYP</option>
-                    <option value="YG">Стиль YG</option>
-                    <option value="etc">Інше / Невідомо</option>
-                </select>
-                <input type="text" id="cmt-nickname" class="cmt-input" placeholder="Нікнейм (Обов'язково)" maxlength="20">
-                <input type="password" id="cmt-password" class="cmt-input" placeholder="Пароль (для редагування/видалення)" maxlength="20">
-            </div>
-            <!-- Reply Indicator -->
-            <div id="reply-indicator" class="reply-indicator" style="display: none;"></div>
-            <div class="textarea-wrapper">
-                <textarea id="cmt-content" class="cmt-textarea" placeholder="Залиште свій коментар тут. (Макс. 500 символів)" maxlength="500"></textarea>
-                <div class="submit-wrap">
-                    <button type="button" class="cmt-btn" onclick="postComment()">Надіслати</button>
-                </div>
-            </div>
+            {% include comment-login.html
+                nickname="Нікнейм"
+                placeholder="Залиште свій коментар тут. (Макс. 500 символів)"
+                submit="Надіслати" %}
         </div>
 
         <div class="section-divider"></div>

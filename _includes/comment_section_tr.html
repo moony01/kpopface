@@ -22,25 +22,10 @@
         </div>
         <!-- Input Form Area -->
         <div class="comment-form-container">
-            <div class="input-row">
-                <select id="cmt-facetype" class="cmt-input cmt-select">
-                    <option value="unknown">Sonuç Seç (İsteğe bağlı)</option>
-                    <option value="SM">SM Tarzı</option>
-                    <option value="JYP">JYP Tarzı</option>
-                    <option value="YG">YG Tarzı</option>
-                    <option value="etc">Diğer / Bilinmiyor</option>
-                </select>
-                <input type="text" id="cmt-nickname" class="cmt-input" placeholder="Takma Ad (Gerekli)" maxlength="20">
-                <input type="password" id="cmt-password" class="cmt-input" placeholder="Şifre (düzenleme/silme için)" maxlength="20">
-            </div>
-            <!-- Reply Indicator -->
-            <div id="reply-indicator" class="reply-indicator" style="display: none;"></div>
-            <div class="textarea-wrapper">
-                <textarea id="cmt-content" class="cmt-textarea" placeholder="Yorumunuzu buraya bırakın. (Maks. 500 karakter)" maxlength="500"></textarea>
-                <div class="submit-wrap">
-                    <button type="button" class="cmt-btn" onclick="postComment()">Gönder</button>
-                </div>
-            </div>
+            {% include comment-login.html
+                nickname="Takma Ad"
+                placeholder="Yorumunuzu buraya bırakın. (Maks. 500 karakter)"
+                submit="Gönder" %}
         </div>
 
         <div class="section-divider"></div>

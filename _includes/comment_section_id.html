@@ -22,25 +22,10 @@
         </div>
         <!-- Input Form Area -->
         <div class="comment-form-container">
-            <div class="input-row">
-                <select id="cmt-facetype" class="cmt-input cmt-select">
-                    <option value="unknown">Pilih Hasil Analisis (Opsional)</option>
-                    <option value="SM">Gaya SM</option>
-                    <option value="JYP">Gaya JYP</option>
-                    <option value="YG">Gaya YG</option>
-                    <option value="etc">Lainnya / Tidak Tahu</option>
-                </select>
-                <input type="text" id="cmt-nickname" class="cmt-input" placeholder="Nama Panggilan (Wajib)" maxlength="20">
-                <input type="password" id="cmt-password" class="cmt-input" placeholder="Kata Sandi (untuk edit/hapus)" maxlength="20">
-            </div>
-            <!-- Reply Indicator -->
-            <div id="reply-indicator" class="reply-indicator" style="display: none;"></div>
-            <div class="textarea-wrapper">
-                <textarea id="cmt-content" class="cmt-textarea" placeholder="Tulis komentar Anda di sini. (Maks 500 karakter)" maxlength="500"></textarea>
-                <div class="submit-wrap">
-                    <button type="button" class="cmt-btn" onclick="postComment()">Kirim</button>
-                </div>
-            </div>
+            {% include comment-login.html
+                nickname="Nama Panggilan"
+                placeholder="Tulis komentar Anda di sini. (Maks 500 karakter)"
+                submit="Kirim" %}
         </div>
 
         <div class="section-divider"></div>

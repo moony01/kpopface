@@ -572,6 +572,7 @@ function clearAnalysisCompletionTimer() {
  * 이전 점수·대표 아티스트·CTA 데이터가 화면에 남지 않도록 하는 방어층이다.
  */
 function resetResultStateForAnalysis() {
+  window.KpopfaceFreeResult.clear();
   $('#result-area').hide();
 
   var rankingList = document.getElementById('agency-ranking-list');
@@ -761,6 +762,7 @@ function fnCompleteLoading(runId) {
 
 //파일 삭제버튼
 function removeUpload() {
+  window.KpopfaceFreeResult.clear();
   //페이지 새로고침
   location.reload();
 }
@@ -1884,22 +1886,99 @@ async function predict() {
     // labelContainer.childNodes[i].innerHTML = classPrediction;
   }
 
-  // 결과 데이터 저장 (상세 분석용)
-  var userImage = document.getElementById('face-image');
-  var gender = document.getElementById('gender').checked ? 'male' : 'female';
-
-  var resultData = {
-    gender: gender,
-    image: userImage ? userImage.src : '',
-    results: currentPredictions,
-    resultTitle: currentResultTitle,
-    resultExplain: currentResultExplain,
-    resultCeleb: currentResultCeleb
-  };
-
-  // sessionStorage에 임시 저장
-  sessionStorage.setItem('kpopface_pending_result', JSON.stringify(resultData));
+  window.KpopfaceFreeResult.save(selectedGender);
 }
+
+// The result is local to this tab and never passed to MoonyAuth. No upload or filename is persisted.
+var freeLabels = {
+  ko: ['무료 상세 결과 보기', '결과가 만료됐습니다. 사진을 선택해 무료로 다시 테스트하세요.'],
+  en: ['View free details', 'Your result expired. Choose a photo to try again for free.'],
+  ja: ['無料で詳細を見る', '結果の期限が切れました。写真を選んで無料で再テストできます。'],
+  zh: ['免费查看详细结果', '结果已过期。请选择照片免费重试。'],
+  es: ['Ver detalles gratis', 'El resultado ha caducado. Elige una foto para repetir la prueba gratis.'],
+  fr: ['Voir les détails gratuits', 'Le résultat a expiré. Choisissez une photo pour refaire le test gratuitement.'],
+  de: ['Kostenlose Details ansehen', 'Das Ergebnis ist abgelaufen. Wähle ein Foto und starte den Test erneut kostenlos.'],
+  id: ['Lihat detail gratis', 'Hasil kedaluwarsa. Pilih foto untuk mencoba lagi secara gratis.'],
+  vi: ['Xem chi tiết miễn phí', 'Kết quả đã hết hạn. Chọn ảnh để thử lại miễn phí.'],
+  nl: ['Gratis details bekijken', 'Het resultaat is verlopen. Kies een foto om gratis opnieuw te testen.'],
+  pl: ['Zobacz szczegóły za darmo', 'Wynik wygasł. Wybierz zdjęcie, aby powtórzyć test za darmo.'],
+  pt: ['Ver detalhes grátis', 'O resultado expirou. Escolha uma foto para repetir o teste grátis.'],
+  ru: ['Подробнее бесплатно', 'Срок действия результата истёк. Выберите фото, чтобы повторить тест бесплатно.'],
+  tr: ['Ücretsiz ayrıntıları gör', 'Sonucun süresi doldu. Ücretsiz tekrar denemek için fotoğraf seçin.'],
+  uk: ['Переглянути деталі безкоштовно', 'Термін дії результату минув. Виберіть фото, щоб безкоштовно повторити тест.']
+};
+
+window.KpopfaceFreeResult = (function () {
+  var byId = function (id) { return document.getElementById(id); };
+  var language = function () { return document.documentElement.lang || 'ko'; };
+
+  function clear() {
+    window.KpopfaceResultSecurity?.clearLocal();
+    if (byId('free-restart')) byId('free-restart').hidden = true;
+  }
+
+  function renderDetails(agency, gender, open) {
+    var detail = byId('free-detail');
+    if (!detail) return;
+    detail.querySelector('summary').textContent = (freeLabels[language()] || freeLabels.en)[0];
+    detail.open = open;
+    // Only bundled templates, selected by the normalized agency and gender.
+    if (typeof VisualReports !== 'undefined') {
+      byId('free-detail-report').innerHTML = VisualReports.getReportHTML(agency, gender);
+    }
+  }
+
+  function save(gender) {
+    renderDetails(currentAgency, gender, false);
+    var data = {
+      timestamp: Date.now(), gender: gender, results: currentPredictions,
+      resultTitle: currentResultTitle, resultExplain: currentResultExplain, resultCeleb: currentResultCeleb
+    };
+    window.KpopfaceResultSecurity?.saveLocal(data);
+  }
+
+  function screen() {
+    if (!currentAgency) return 'test';
+    return byId('free-detail')?.open ? 'detail' : 'basic';
+  }
+
+  function restore(view) {
+    if (view !== 'basic' && view !== 'detail') return;
+    var result = window.KpopfaceResultSecurity?.readLocal();
+    if (!result) {
+      var restart = byId('free-restart');
+      restart.textContent = (freeLabels[language()] || freeLabels.en)[1];
+      restart.hidden = false;
+      restart.focus();
+      return;
+    }
+    langType = language() === 'ko' ? '' : language();
+    currentAgency = result.results[0].agency;
+    currentPredictions = result.results;
+    currentResultTitle = result.resultTitle || currentAgency.toUpperCase();
+    currentResultExplain = result.resultExplain;
+    currentResultCeleb = result.resultCeleb;
+    byId('gender').checked = result.gender === 'male';
+    byId('result-title').textContent = currentResultTitle;
+    byId('result-percent').textContent = currentPredictions[0].percent + '%';
+    byId('result-explain').textContent = currentResultExplain;
+    byId('result-explain').hidden = !currentResultExplain;
+    document.querySelector('.image-upload-wrap').style.display = 'none';
+    document.querySelector('.file-upload-content').style.display = 'block';
+    document.querySelector('.result-image-wrap').style.display = 'none';
+    byId('loading').style.display = 'none';
+    byId('result-area').style.display = 'block';
+    renderRepresentativeArtists(currentAgency, result.gender);
+    renderFreeAgencyRanking(currentPredictions);
+    renderDetails(currentAgency, result.gender, view === 'detail');
+    moveRetryButtonBelowReportCta();
+    // Deferred login restoration can precede DOMContentLoaded. Reserve the local
+    // slot before measuring scroll so native anchoring cannot mimic a user move.
+    reserveLocalAnalysisResultAdSlots();
+    (view === 'detail' ? byId('free-detail') : byId('result-area')).scrollIntoView({block:'start'});
+  }
+  return { save: save, clear: clear, screen: screen, restore: restore };
+}());
 
 /**
  * 상세 분석 보기 (팝업 모달)

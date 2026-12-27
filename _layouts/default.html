@@ -109,12 +109,6 @@
       referrerpolicy="no-referrer"
     ></script>
     <script
-      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"
-      integrity="sha384-+exuGmToMCgcfiTDu+P+1aCmlH2Mis7lstkjVmVHdwvJqtNNqhxMreqsIe6bVstn"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
-    <script
       src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"
       integrity="sha384-vE8hbVJ4lezako5rlvE7bY0BVzWlFhZncPlckrqNwcUQpVtgbENTgZ8TBbnPjZre"
       crossorigin="anonymous"
@@ -135,7 +129,8 @@
     <script src="{{ site.baseurl }}/static/js/visual-reports.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
     <!-- Build timestamp prevents an old browser cache from running stale result UI code. -->
     <script src="{{ site.baseurl }}/static/js/app.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
-    <script src="{{ site.baseurl }}/static/js/comment.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+    <script defer src="{{ site.baseurl }}/static/js/login-return.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+    <script defer src="{{ site.baseurl }}/static/js/comment.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
     {% if page.title %}
     <meta content="{{ page.title | escape }}" property="og:title" />
     {% else %}
@@ -431,6 +426,7 @@
   </head>
   <body>
     {% include studio-header.html %}
+    <p id="free-restart" class="free-restart" role="status" tabindex="-1" hidden></p>
     <div class="site-pusher">
       {{ content }}
       <div class="modal-body app-download-wrap">

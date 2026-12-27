@@ -22,25 +22,10 @@
         </div>
         <!-- Input Form Area -->
         <div class="comment-form-container">
-            <div class="input-row">
-                <select id="cmt-facetype" class="cmt-input cmt-select">
-                    <option value="unknown">Sélectionner le résultat (Optionnel)</option>
-                    <option value="SM">Style SM</option>
-                    <option value="JYP">Style JYP</option>
-                    <option value="YG">Style YG</option>
-                    <option value="etc">Autre / Inconnu</option>
-                </select>
-                <input type="text" id="cmt-nickname" class="cmt-input" placeholder="Pseudo (Requis)" maxlength="20">
-                <input type="password" id="cmt-password" class="cmt-input" placeholder="Mot de passe (pour modif/suppr)" maxlength="20">
-            </div>
-            <!-- Reply Indicator -->
-            <div id="reply-indicator" class="reply-indicator" style="display: none;"></div>
-            <div class="textarea-wrapper">
-                <textarea id="cmt-content" class="cmt-textarea" placeholder="Laissez votre commentaire ici. (Max 500 caractères)" maxlength="500"></textarea>
-                <div class="submit-wrap">
-                    <button type="button" class="cmt-btn" onclick="postComment()">Envoyer</button>
-                </div>
-            </div>
+            {% include comment-login.html
+                nickname="Pseudo"
+                placeholder="Laissez votre commentaire ici. (Max 500 caractères)"
+                submit="Envoyer" %}
         </div>
 
         <div class="section-divider"></div>

@@ -23,6 +23,11 @@
     <div id="agency-ranking-list" aria-live="polite"></div>
 </div>
 
+<details id="free-detail" class="free-detail">
+    <summary>{% if page.lang == 'ko' %}무료 상세 결과 보기{% else %}View free details{% endif %}</summary>
+    <div id="free-detail-report"></div>
+</details>
+
 <!-- Keep the report CTA hidden until the report destination is deployed. -->
 <div id="detail-cta-wrap" class="detail-cta-wrap" hidden>
     <p class="detail-cta-text">📊 {{ report_text }}</p>

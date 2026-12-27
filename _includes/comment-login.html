@@ -1,0 +1,16 @@
+<div id="cmt-form">
+    <div id="reply-indicator" class="reply-indicator" style="display: none;"></div>
+    <textarea id="cmt-content" class="cmt-textarea" rows="4" maxlength="500" dir="auto"
+        placeholder="{{ include.placeholder | escape }}" aria-label="{{ include.placeholder | escape }}"
+        autocomplete="off" aria-required="true" aria-describedby="cmt-error cmt-status"></textarea>
+    <p id="cmt-error" role="alert"></p>
+    <div class="submit-wrap">
+        <p id="cmt-login"></p>
+        <input type="text" id="cmt-nickname" class="cmt-input" dir="auto" autocomplete="off"
+            readonly tabindex="-1" aria-label="{{ include.nickname | escape }}" hidden>
+        <p id="cmt-profile-help" tabindex="-1" role="status" hidden></p>
+        <button type="button" class="cmt-btn" id="cmt-submit" onclick="postComment()" disabled>{{ include.submit | escape }}</button>
+    </div>
+    <p id="cmt-status" role="status" aria-live="polite"></p>
+    <button type="button" id="cmt-retry" class="cmt-btn" hidden></button>
+</div>
