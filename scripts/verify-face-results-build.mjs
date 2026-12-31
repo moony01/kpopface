@@ -359,6 +359,7 @@ for (const retired of ['deleted', 'replaced']) {
     p.action.click();
     p.action.click();
     await until(() => p.action.hidden, 'stale must end retry');
+    assert.match(p.el('#result-save-status').textContent, /삭제.*더 최근 결과/);
     assert.equal(t.requests.at(-1).completionId, t.requests[0].completionId);
     assert.equal(t.writes, before);
     assert.equal(t.posts, before + 1);
@@ -477,33 +478,37 @@ test('refresh into a different synthetic account never replays or shows the old 
   console.log('Account switch after lost reply, new account POST', t.posts - 1, 'rows', t.rows.size);
 });
 
-test('account change while the model is running cannot assign a photo or result to the next member', async () => {
-  for (const prior of [null, 'member-a']) {
-    const t = tab();
-    t.member = prior;
-    const p = await t.open();
-    await p.w.MoonyAuth.session();
-    const gate = Promise.withResolvers();
-    let started = false;
-    p.w.MIN_LOADING_DURATION = 0;
-    p.w.tmImage = { load: async () => ({
-      getTotalClasses: () => 1,
-      predict() { started = true; return gate.promise; }
-    }) };
-    p.w.readURL({ files: [new p.w.File(['synthetic'], 'fixture.png', { type: 'image/png' })] });
-    await until(() => p.el('#face-image').onload, 'FileReader did not finish');
-    p.el('#face-image').onload();
-    await until(() => started, 'model did not start');
-    t.member = 'member-b';
-    await p.w.MoonyAuth.session();
-    gate.resolve([{ className: 'jyp', probability: 1 }]);
-    await sleep(580);
-    concealed(p);
-    assert.equal(t.posts, 0);
-    assert.equal(t.rows.size, 0);
-  }
-  console.log('Switch during analysis guest → member / member → other, POST 0');
-});
+for (const mode of ['header change', 'pagehide', 'silent session change']) {
+  test('no previous photo or result when analysis overlaps ' + mode, async () => {
+    for (const prior of [null, 'member-a']) {
+      const t = tab();
+      t.member = prior;
+      const p = await t.open();
+      await p.w.MoonyAuth.session();
+      const gate = Promise.withResolvers();
+      let started = false;
+      p.w.MIN_LOADING_DURATION = 0;
+      p.w.tmImage = { load: async () => ({
+        getTotalClasses: () => 1,
+        predict() { started = true; return gate.promise; }
+      }) };
+      p.w.readURL({ files: [new p.w.File(['synthetic'], 'fixture.png', { type: 'image/png' })] });
+      await until(() => p.el('#face-image').onload, 'FileReader did not finish');
+      p.el('#face-image').onload();
+      await until(() => started, 'model did not start');
+      t.member = 'member-b';
+      if (mode === 'header change') await p.w.MoonyAuth.session();
+      if (mode === 'pagehide') transition(p, 'pagehide');
+      gate.resolve([{ className: 'jyp', probability: 1 }]);
+      await until(() => !p.el('#face-image').hasAttribute('src') || t.posts > 0, 'session change ignored');
+      await sleep(30);
+      assert.equal(t.posts, 0);
+      concealed(p);
+      assert.equal(t.rows.size, 0);
+    }
+    console.log(mode, 'during analysis guest → member / member → other, POST 0');
+  });
+}
 
 test('choosing a new photo discards only the pending retry and a new analysis gets a fresh ID', async () => {
   const t = tab();
