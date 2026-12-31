@@ -21,6 +21,7 @@ const read = name => readFileSync(name, 'utf8');
 const jquery = read(require.resolve('jquery/dist/jquery.min.js'));
 const shared = read(home + '/static/js/moony-face-results.js');
 const auth = read(home + '/static/js/moony-auth.js');
+const authUrl = '/static/js/moony-auth.js?v=' + createHash('sha256').update(auth).digest('hex').slice(0, 12);
 const loginHtml = read(home + '/login/index.html');
 const login = loginHtml
   .replace(/{% include home-header.html .*?%}/, '<a class="home-header__brand"></a>')
@@ -111,6 +112,7 @@ function tab() {
   };
   state.open = async (path = '/kpopface/') => {
     const picker = path.startsWith('/login/');
+    if (picker) assert.ok(/^\/login\/\?v=face161#[a-f0-9-]{36}$/.test(path), 'stale login document URL');
     const html = picker ? login : read('_site/' + path.slice('/kpopface/'.length) + 'index.html');
     const { window: w } = new JSDOM(html, {
       url: 'https://example.test' + path, runScripts: 'outside-only', pretendToBeVisual: true
@@ -128,12 +130,18 @@ function tab() {
       .replace(/location\.(?:replace|assign)\(/g, 'destinations.push(')
       .replace('location.reload()', 'destinations.push("reload")'));
     const el = selector => w.document.querySelector(selector);
+    assert.deepEqual([...w.document.querySelectorAll('script[src^="/static/js/moony-auth.js"]')]
+      .map(script => script.getAttribute('src')), [authUrl], 'stale or duplicate auth script');
     if (!picker) {
       w.eval(jquery);
       run(read('_site/static/js/app.js'));
       w.initializeAnalysisResultAd = () => {};
     }
     run(auth);
+    if (picker) {
+      assert.equal(w.location.search, '?v=face161');
+      assert.equal(w.location.hash, '');
+    }
     if (!picker) {
       run(read('_site/static/js/moony-studio-header.js'));
       run(shared);
@@ -255,7 +263,7 @@ test('every release page keeps the pinned SDKs, cache versions and guest comment
     const version = urls.find(src => src.includes('/static/js/app.js?')).split('?')[1];
     assert.match(version, /^v=\d{14}$/);
     const order = [
-      '/static/js/moony-auth.js', '/kpopface/static/js/moony-studio-header.js?' + version,
+      authUrl, '/kpopface/static/js/moony-studio-header.js?' + version,
       '/static/js/moony-face-results.js?' + version, '/kpopface/static/js/face-results.js?' + version
     ].map(src => urls.indexOf(src));
     assert.ok(order.every((index, i) => index >= 0 && (!i || order[i - 1] < index)));

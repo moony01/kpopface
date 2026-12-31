@@ -23,6 +23,7 @@ for (const path of pages) {
   const old = read(base, path);
   const html = read('_site', path);
   const stripped = html
+    .replace('src="/static/js/moony-auth.js?v=124a12afe6d8"', 'src="/static/js/moony-auth.js"')
     .replace(/^    <script defer src="\/static\/js\/moony-face-results\.js\?v=\d{14}"><\/script>\n/m, '')
     .replace(/^    <script defer src="\/kpopface\/static\/js\/face-results\.js\?v=\d{14}"><\/script>\n/m, '')
     .replace(/<div class="result-save">\n[^<]*<p id="result-save-status"[^>]*><\/p>\n[^<]*<button id="result-save-action"[^>]*><\/button>\n<\/div>\n\n/, '');
@@ -46,7 +47,7 @@ for (const [start, end] of [
 ]) {
   assert.equal(digest(part('_site', start, end)), digest(part(base, start, end)), start);
 }
-console.log('PASS', pages.length, 'pages differ only by two scripts and result controls, including identical comment markup.');
+console.log('PASS', pages.length, 'pages differ only by the auth version, two scripts and result controls, including identical comment markup.');
 console.log('PASS production model configuration, loading, ranking, localized predictions, language selector and cache behavior.');
 console.log('PASS', existing.length - modified.length, 'other files identical. No test assets or fixture entry point added.');
 for (const path of ['static/js/comment.js', 'static/css/comment-v3.css', 'pwabuilder-sw.js']) {
