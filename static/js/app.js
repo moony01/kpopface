@@ -19,6 +19,10 @@ var currentResultTitle = "";   // 결과 제목 (예: "SM얼굴상")
 var currentResultExplain = ""; // 해시태그 설명
 var currentResultCeleb = "";   // 대표 연예인
 var currentPredictions = [];   // T1.10: AI 예측 결과 배열 (퍼센트 바 차트용)
+var currentResultGender = '';
+
+// Earlier releases cached photos and scores for the dormant report modal.
+try { sessionStorage.removeItem('kpopface_pending_result'); } catch { /* Storage may be disabled. */ }
 
 /**
  * 로컬에서는 AdSense가 실제 광고를 채우지 않으므로, 같은 슬롯에만 테스트용
@@ -542,6 +546,7 @@ var MIN_LOADING_DURATION = 10000; // 메인 로딩 최소 10초
 var loadingInterval = null;
 var loadingProgress = 0;
 var activeAnalysisRunId = 0;
+var completedAnalysisRunId = null;
 var analysisCompletionTimer = null;
 
 /**
@@ -572,7 +577,11 @@ function clearAnalysisCompletionTimer() {
  * 이전 점수·대표 아티스트·CTA 데이터가 화면에 남지 않도록 하는 방어층이다.
  */
 function resetResultStateForAnalysis() {
-  $('#result-area').hide();
+  document.getElementById('result-area').style.display = 'none';
+  document.querySelector('.result-image-wrap').style.display = '';
+  document.querySelector('.result-agency-ranking').style.display = '';
+  document.getElementById('result-percent').style.display = '';
+  document.getElementById('label-container').replaceChildren();
 
   var rankingList = document.getElementById('agency-ranking-list');
   if (rankingList) rankingList.innerHTML = '';
@@ -598,7 +607,48 @@ function resetResultStateForAnalysis() {
   currentResultTitle = '';
   currentResultExplain = '';
   currentResultCeleb = '';
+  currentResultGender = '';
   currentPredictions = [];
+}
+
+// Discard the previous member's view, including an analysis still running at sign-out.
+function clearFaceResult() {
+  ++activeAnalysisRunId;
+  clearAnalysisCompletionTimer();
+  stopLoadingAnimation();
+  resetResultStateForAnalysis();
+  for (const id of ['face-image', 'analyzing-image', 'modal-scan-image']) {
+    const image = document.getElementById(id);
+    if (!image) continue;
+    image.onload = image.onerror = null;
+    image.removeAttribute('src');
+  }
+  document.querySelector('.file-upload-input').value = '';
+  const fileName = document.querySelector('.image-title');
+  if (fileName) fileName.textContent = '';
+  document.getElementById('loading').style.display = 'none';
+  document.querySelector('.file-upload-content').style.display = 'none';
+  document.querySelector('.image-upload-wrap').style.display = '';
+}
+
+// A returned document has only the display name and type. Keep details in
+// memory when the same document comes back from the browser's page cache.
+function restoreFaceResult(result, sameDocument) {
+  if (!sameDocument) {
+    resetResultStateForAnalysis();
+    document.querySelector('.result-image-wrap').style.display = 'none';
+    document.querySelector('.result-agency-ranking').style.display = 'none';
+    document.getElementById('result-percent').style.display = 'none';
+    currentAgency = result.resultType;
+    currentResultTitle = result.displayName;
+    document.getElementById('result-title').textContent = currentResultTitle;
+  }
+  document.querySelector('.image-upload-wrap').style.display = 'none';
+  document.querySelector('.file-upload-content').style.display = 'block';
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('result-area').style.display = 'block';
+  showRetryBelowSavePanel();
+  document.getElementById('result-area').scrollIntoView({ block: 'start' });
 }
 
 /**
@@ -639,6 +689,7 @@ function readURL(input) {
       return;
     }
 
+    window.KpopfaceResults?.start();
     var runId = ++activeAnalysisRunId;
     clearAnalysisCompletionTimer();
 
@@ -677,7 +728,7 @@ function readURL(input) {
 
         init().then(function() {
           if (!isActiveAnalysisRun(runId)) return null;
-          return predict();
+          return predict(runId);
         }).then(function() {
           if (!isActiveAnalysisRun(runId)) return;
 
@@ -698,7 +749,7 @@ function readURL(input) {
     reader.onerror = function(error) {
       handleAnalysisFailure(runId, error);
     };
-    reader.readAsDataURL(input.files[0]);
+    reader.readAsDataURL(file);
   } else {
     removeUpload();
   }
@@ -754,6 +805,10 @@ function fnCompleteLoading(runId) {
     if (!isActiveAnalysisRun(completedRunId)) return;
     $('#result-area').show();
     $('#loading').hide();
+    if (completedAnalysisRunId !== completedRunId && currentAgency && currentResultTitle) {
+      completedAnalysisRunId = completedRunId;
+      window.KpopfaceResults?.complete(currentAgency, currentResultTitle);
+    }
     initializeAnalysisResultAd(document.querySelector('#result-area .result-ad-slot'));
     analysisCompletionTimer = null;
   }, 500);
@@ -761,6 +816,7 @@ function fnCompleteLoading(runId) {
 
 //파일 삭제버튼
 function removeUpload() {
+  window.KpopfaceResults?.discard();
   //페이지 새로고침
   location.reload();
 }
@@ -1209,22 +1265,22 @@ function renderRepresentativeArtists(agency, gender) {
 }
 
 /**
- * 결과를 다시 시도하는 행동을 무료 매칭률·리포트 CTA 아래에 둔다.
+ * 매칭률과 결과 저장 안내 바로 아래에 사진 재시도 버튼을 둔다.
  * 모든 로케일이 기존 버튼 마크업을 유지하면서도 같은 위치를 사용한다.
  */
-function moveRetryButtonBelowReportCta() {
+function showRetryBelowSavePanel() {
   var retryButton = document.querySelector('.try-again-btn');
-  var reportCta = document.getElementById('detail-cta-wrap');
+  var savePanel = document.querySelector('.result-save');
   var retryWrap = retryButton ? retryButton.closest('.image-title-wrap') : null;
 
-  if (!retryWrap || !reportCta) return;
-  reportCta.insertAdjacentElement('afterend', retryWrap);
+  if (!retryWrap || !savePanel) return;
+  savePanel.after(retryWrap);
   retryWrap.style.display = '';
 }
 
 /**
  * 분석 중에는 재시도 버튼을 숨긴다.
- * 결과가 완성되면 moveRetryButtonBelowReportCta가 CTA 아래에 다시 표시한다.
+ * 결과가 완성되면 showRetryBelowSavePanel이 다시 표시한다.
  */
 function hideRetryButtonForLoading() {
   var retryButton = document.querySelector('.try-again-btn');
@@ -1235,9 +1291,10 @@ function hideRetryButtonForLoading() {
 }
 
 //이미지 로드 결과
-async function predict() {
+async function predict(runId) {
   var image = document.getElementById("face-image")
   var prediction = await model.predict(image, false);
+  if (typeof runId === 'number' && !isActiveAnalysisRun(runId)) return;
   prediction = prediction.filter(function (item) {
     return item && ['sm', 'jyp', 'yg'].indexOf(item.className) !== -1 &&
       Number.isFinite(Number(item.probability));
@@ -1249,7 +1306,6 @@ async function predict() {
   });
   if (!prediction.length) throw new Error('No supported agency prediction returned');
   prediction.sort((a, b) => parseFloat(b.probability) - parseFloat(a.probability))
-  console.log(prediction[0].className);
   var resultTitle, resultExplain, resultCeleb;
   langType = location.pathname.split("/")[2];
   if (document.getElementById("gender").checked) {
@@ -1832,6 +1888,7 @@ async function predict() {
   currentResultTitle = resultTitle;
   currentResultExplain = resultExplain;
   var selectedGender = document.getElementById('gender').checked ? 'male' : 'female';
+  currentResultGender = selectedGender;
   var representativeArtists = renderRepresentativeArtists(currentAgency, selectedGender);
   currentResultCeleb = representativeArtists.length ? representativeArtists.map(function(artist) {
     return getRepresentativeArtistName(artist) + ' (' + artist.group + ')';
@@ -1847,7 +1904,7 @@ async function predict() {
     };
   });
 
-  moveRetryButtonBelowReportCta();
+  showRetryBelowSavePanel();
   renderFreeAgencyRanking(currentPredictions);
   
   var barWidth;
@@ -1883,22 +1940,6 @@ async function predict() {
     //     resultName + ": " + prediction[i].probability.toFixed(2);
     // labelContainer.childNodes[i].innerHTML = classPrediction;
   }
-
-  // 결과 데이터 저장 (상세 분석용)
-  var userImage = document.getElementById('face-image');
-  var gender = document.getElementById('gender').checked ? 'male' : 'female';
-
-  var resultData = {
-    gender: gender,
-    image: userImage ? userImage.src : '',
-    results: currentPredictions,
-    resultTitle: currentResultTitle,
-    resultExplain: currentResultExplain,
-    resultCeleb: currentResultCeleb
-  };
-
-  // sessionStorage에 임시 저장
-  sessionStorage.setItem('kpopface_pending_result', JSON.stringify(resultData));
 }
 
 /**
@@ -1906,8 +1947,7 @@ async function predict() {
  * 15초 복합형 로딩 UI 후 상세 분석 결과 표시
  */
 function fnShowDetailAnalysis() {
-  var pendingData = sessionStorage.getItem('kpopface_pending_result');
-  if (!pendingData) {
+  if (!currentPredictions.length) {
     alert('먼저 테스트를 완료해주세요!');
     return;
   }
@@ -2028,11 +2068,10 @@ function fnCloseDetailModal() {
  * 상세 분석 결과 표시 (팝업 모달 내부)
  */
 function fnDisplayDetailResult() {
-  var pendingData = sessionStorage.getItem('kpopface_pending_result');
-  if (!pendingData) return;
-
-  var resultData = window.KpopfaceResultSecurity &&
-    window.KpopfaceResultSecurity.parseStoredResult(pendingData);
+  var resultData = window.KpopfaceResultSecurity?.normalizeResult({
+    gender: currentResultGender, results: currentPredictions, resultTitle: currentResultTitle,
+    resultExplain: currentResultExplain, resultCeleb: currentResultCeleb
+  });
   if (!resultData) return;
 
   // 모달 결과 섹션 표시

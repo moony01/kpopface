@@ -135,6 +135,10 @@
     <script src="{{ site.baseurl }}/static/js/visual-reports.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
     <!-- Build timestamp prevents an old browser cache from running stale result UI code. -->
     <script src="{{ site.baseurl }}/static/js/app.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+    {%- unless page.url == '/404.html' %}
+    <script defer src="/static/js/moony-face-results.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+    <script defer src="{{ site.baseurl }}/static/js/face-results.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+    {%- endunless %}
     <script src="{{ site.baseurl }}/static/js/comment.js?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
     {% if page.title %}
     <meta content="{{ page.title | escape }}" property="og:title" />
