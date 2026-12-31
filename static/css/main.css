@@ -244,6 +244,62 @@
     color: inherit;
 }
 
+.result-save {
+    margin: 16px 0 12px;
+    padding: 0 15px;
+    text-align: center;
+    color: #35465d;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#result-save-status {
+    margin: 0 0 10px;
+}
+
+#result-save-status:empty {
+    margin: 0;
+}
+
+.result-save-profile,
+#result-save-action:not([hidden]) {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 300px;
+    min-height: 44px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 25px;
+    background: #5949c9;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.result-save-profile:hover {
+    background: #4936b5;
+    color: #fff;
+    text-decoration: none;
+}
+
+#result-save-action:focus-visible,
+.result-save-profile:focus-visible,
+.try-again-btn:focus-visible {
+    outline: 3px solid #35465d;
+    outline-offset: 3px;
+}
+
+#result-save-action:disabled {
+    cursor: wait;
+    background: #625e7c;
+}
+
 .fa-spin {
     margin: 14px;
     font-size: 3rem;
