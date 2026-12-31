@@ -1,6 +1,8 @@
 // After building _site, use Node 22 with jsdom@26.1.0, jquery@3.7.1, dom-accessibility-api@0.6.3,
 // @testing-library/dom@10.4.1 and @testing-library/user-event@14.6.1 on NODE_PATH:
 // node scripts/verify-face-results-build.mjs /path/to/home-checkout
+// To isolate the open-tab regression, set KPOPFACE_HOME to the built home directory:
+// node --test --test-name-pattern='^foreground account switch:' scripts/verify-face-results-build.mjs
 // The actual app, auth and shared result client run against an in-memory transport.
 import assert from 'node:assert/strict';
 import { createHash, webcrypto } from 'node:crypto';
@@ -13,7 +15,7 @@ const require = createRequire(import.meta.url);
 const { JSDOM } = require('jsdom');
 const { computeAccessibleName, getRole, isInaccessible } = require('dom-accessibility-api');
 const { userEvent } = require('@testing-library/user-event');
-const home = process.argv[2];
+const home = process.argv[2] || process.env.KPOPFACE_HOME;
 assert.ok(home, 'Pass the home checkout containing static/js/moony-face-results.js');
 const read = name => readFileSync(name, 'utf8');
 const jquery = read(require.resolve('jquery/dist/jquery.min.js'));
@@ -64,6 +66,12 @@ function tab() {
     const headers = user ? { 'X-Moony-Session': 'fixture-' + user.id } : {};
     if (url === '/auth/session') {
       state.sessions++;
+      // The account header specifies GET explicitly. The result client uses
+      // the default GET, so its response can be delayed independently.
+      if (state.probe) {
+        const override = await state.probe(options.method === 'GET', user?.id);
+        if (override) return override;
+      }
       await state.sessionGate;
       if (state.offline) return Response.error();
       return Response.json({ user, nickname: user?.id }, { headers });
@@ -598,6 +606,145 @@ function concealed(p, recovery = false) {
     assert.equal(p.action.onclick, null);
     assert.equal(p.el('#result-save-status').textContent, '');
   }
+}
+
+// Keep the document alive. The only stimulus is a return to the foreground.
+// A session response belongs to its request time, not to the later release of
+// the gate. Attach the observer last to sample the actual header synchronously.
+for (const [scenario, event] of [
+  ['delayed result session', 'focus'],
+  ['failed result session with retry visible', 'visibilitychange'],
+  ['late A session after POST', 'focus'],
+  ['late A save response', 'visibilitychange'],
+  ['late A first session before POST', 'focus']
+]) {
+  test('foreground account switch: ' + scenario, async () => {
+    const t = tab();
+    t.member = 'member-a';
+    const p = await t.open();
+    builtStyles(p);
+    const { w, el, action } = p;
+    const account = el('moony-studio-header').shadowRoot.querySelector('moony-account').shadowRoot;
+    const headerReady = () => account.querySelector('#account').hidden && !account.querySelector('.actions').hidden;
+    const lateSession = scenario === 'late A session after POST';
+    const lateSave = scenario === 'late A save response';
+    const lateFirst = scenario === 'late A first session before POST';
+    const waitingForA = lateSession || lateSave || lateFirst;
+    const initialPosts = lateFirst ? 0 : 1;
+    const failCheck = scenario !== 'delayed result session';
+    const lostReply = scenario.startsWith('failed');
+    const old = Promise.withResolvers(), check = Promise.withResolvers();
+    const trace = [];
+    const breaches = new Set();
+    let delayedA = 0, deliveredA = 0, headerB = 0, resultB = 0, settledB = 0;
+    let hiddenEvents = 0, switched = false;
+    const visible = node => !!node && !isInaccessible(node);
+    function sample(phase) {
+      const title = el('#result-title');
+      const photo = el('#face-image');
+      const link = el('.result-save a');
+      // Never include the title, image, account identifier, request headers
+      // or response body in evidence, even on the failing build.
+      const frame = {
+        phase, headerMember: headerReady(), area: visible(el('#result-area')),
+        title: Boolean(title.textContent) && visible(title),
+        photo: photo.hasAttribute('src') && visible(photo),
+        profile: visible(link), retry: visible(action) && !action.disabled,
+        status: !!el('#result-save-status').textContent,
+        oldData: !!(title.textContent || photo.hasAttribute('src') || w.currentAgency || w.currentPredictions.length),
+        additionalPosts: t.posts - initialPosts, otherRows: Number(t.rows.has('member-b/kpopface'))
+      };
+      if (phase !== 'mutation') trace.push(frame);
+      if (switched) {
+        if (!frame.headerMember || frame.area || frame.title || frame.photo || frame.profile || frame.retry ||
+            frame.status || frame.oldData || frame.additionalPosts || frame.otherRows) breaches.add(phase);
+        try { concealed(p); } catch { breaches.add(phase + ': residual DOM or handler'); }
+      }
+      return frame;
+    }
+
+    const initial = await w.MoonyAuth.session();
+    assert.ok(initial.user?.id === t.member && headerReady());
+    assert.equal(typeof w.BroadcastChannel, 'undefined');
+    w.addEventListener('pagehide', () => hiddenEvents++);
+    w.addEventListener('moony:logout', () => hiddenEvents++);
+    t.loseReply = lostReply;
+    if (lateSave) t.writeGate = old.promise.then(() => { deliveredA++; });
+    t.probe = async (isHeader, member) => {
+      if (member === 'member-a' && (lateSession || lateFirst) && !isHeader && t.posts === initialPosts) {
+        delayedA++;
+        await old.promise;
+        deliveredA++;
+      }
+      if (member !== 'member-b') return;
+      if (isHeader) { headerB++; return; }
+      resultB++;
+      await check.promise;
+      settledB++;
+      if (failCheck) return Response.error();
+    };
+    await p.analyze();
+    await until(() => {
+      if (t.posts !== initialPosts) return false;
+      if (lateSave) return true;
+      if (waitingForA) return delayedA === 1;
+      return lostReply ? !action.hidden && !action.disabled : el('.result-save a');
+    }, 'missing initial A state');
+    const before = sample('A-visible');
+    assert.ok(before.area && before.title && before.photo && before.status && before.headerMember);
+    assert.ok(el('#face-image').src.startsWith('data:image/'));
+    assert.equal(before.retry, lostReply);
+    assert.equal(before.profile, !lostReply && !waitingForA);
+    assert.equal(t.rows.size, initialPosts);
+    const first = t.rows.get('member-a/kpopface');
+    assert.equal(Boolean(first), !lateFirst);
+    const monitor = new w.MutationObserver(() => { if (switched) sample('mutation'); });
+    monitor.observe(el('.file-upload'), { subtree: true, attributes: true, childList: true, characterData: true });
+    const unsubscribe = w.MoonyAuth.subscribe(({ user }) => {
+      if (user?.id !== 'member-b') return;
+      switched = true;
+      sample('header-B-sync');
+    });
+
+    t.member = 'member-b';
+    if (event === 'focus') w.dispatchEvent(new w.Event(event));
+    else {
+      assert.equal(w.document.hidden, false);
+      w.document.dispatchEvent(new w.Event(event));
+    }
+    await until(() => switched && headerB === 1 && resultB >= 1, 'header did not lead the independent result check');
+    assert.equal(settledB, 0);
+    sample('B-session-held');
+    old.resolve();
+    if (waitingForA) await until(() => deliveredA === 1, 'old response not released');
+    await sleep(30);
+    if (waitingForA) sample('late-A-delivered');
+    check.resolve();
+    await until(() => settledB === resultB, 'result check not released');
+    await sleep(30);
+    sample(failCheck ? 'B-session-failed' : 'B-session-delivered');
+    // A disabled, detached or otherwise hidden retry must not retain its handler.
+    if (action.hidden || action.disabled) action.click();
+    await sleep(20);
+    sample('settled');
+    monitor.disconnect();
+    unsubscribe();
+    console.log('EVIDENCE', JSON.stringify({ scenario, event, trace, headerB, resultB, settledB, deliveredA,
+      hiddenEvents, posts: t.posts, writes: t.writes, sameA: t.rows.get('member-a/kpopface') === first,
+      otherRows: Number(t.rows.has('member-b/kpopface')), violations: [...breaches] }));
+    assert.equal(hiddenEvents, 0);
+    assert.equal(deliveredA, Number(waitingForA));
+    assert.equal(settledB, resultB);
+    assert.equal(headerB, 1);
+    assert.equal(trace.filter(row => row.phase === 'header-B-sync').length, 1);
+    assert.equal(t.posts, initialPosts);
+    assert.equal(t.writes, initialPosts);
+    assert.equal(t.rows.size, initialPosts);
+    assert.ok(t.rows.get('member-a/kpopface') === first);
+    assert.equal(t.rows.has('member-b/kpopface'), false);
+    assert.equal(w.destinations.length, 0);
+    assert.deepEqual([...breaches], []);
+  });
 }
 
 for (const mode of ['same member', 'different member', 'signed out', 'session unavailable', 'replaced completion']) {
