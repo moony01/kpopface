@@ -110,7 +110,13 @@
   box-shadow: 0 0 0 4px rgba(89, 125, 53, 0.1);
 }
 
+.textarea-wrapper > #cmt-nickname {
+  display: block;
+  margin-bottom: 10px;
+}
+
 .cmt-textarea {
+  display: block;
   width: 100%;
   min-height: 120px;
   resize: none;
@@ -198,10 +204,13 @@
 }
 .cmt-info {
   display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
   align-items: center;
   gap: 8px;
 }
 .cmt-user {
+  overflow-wrap: anywhere;
   font-weight: 700;
   color: var(--cmt-text-main);
   font-size: 0.95rem;
@@ -389,8 +398,7 @@
     padding: 1.25rem;
   }
   .cmt-btn {
-    width: 100%;
-    padding: 14px;
+    padding: 14px 24px;
   }
 }
 
@@ -673,6 +681,9 @@
 /* 답글 표시 인디케이터 */
 .reply-indicator {
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    overflow-wrap: anywhere;
     align-items: center;
     justify-content: space-between;
     background: #f0fdf4;
@@ -686,6 +697,7 @@
 }
 
 .btn-cancel-reply {
+    margin-left: auto;
     background: none;
     border: none;
     color: #dc2626;

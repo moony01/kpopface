@@ -30,12 +30,12 @@
                     <option value="YG">YG Style</option>
                     <option value="etc">Other / Unknown</option>
                 </select>
-                <input type="text" id="cmt-nickname" class="cmt-input" placeholder="Nickname (Required)" maxlength="20">
                 <input type="password" id="cmt-password" class="cmt-input" placeholder="Password (for edit/delete)" maxlength="20">
             </div>
             <!-- Reply Indicator -->
             <div id="reply-indicator" class="reply-indicator" style="display: none;"></div>
             <div class="textarea-wrapper">
+                <input type="text" id="cmt-nickname" class="cmt-input" placeholder="Nickname (Required)" maxlength="20">
                 <textarea id="cmt-content" class="cmt-textarea" placeholder="Leave your comment here. (Max 500 chars)" maxlength="500"></textarea>
                 <div class="submit-wrap">
                     <button type="button" class="cmt-btn" onclick="postComment()">Submit</button>
