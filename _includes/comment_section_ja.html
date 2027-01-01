@@ -30,12 +30,12 @@
                     <option value="YG">YG顔</option>
                     <option value="etc">その他 / 不明</option>
                 </select>
-                <input type="text" id="cmt-nickname" class="cmt-input" placeholder="ニックネーム（必須）" maxlength="20">
                 <input type="password" id="cmt-password" class="cmt-input" placeholder="パスワード（修正・削除用）" maxlength="20">
             </div>
             <!-- Reply Indicator -->
             <div id="reply-indicator" class="reply-indicator" style="display: none;"></div>
             <div class="textarea-wrapper">
+                <input type="text" id="cmt-nickname" class="cmt-input" placeholder="ニックネーム（必須）" maxlength="20">
                 <textarea id="cmt-content" class="cmt-textarea" placeholder="ここにコメントを残してください。（最大500文字）" maxlength="500"></textarea>
                 <div class="submit-wrap">
                     <button type="button" class="cmt-btn" onclick="postComment()">登録</button>
